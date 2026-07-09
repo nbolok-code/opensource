@@ -49,9 +49,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.opensource.domain.HealthCalculators
-import com.example.opensource.ui.appViewModel
-import com.example.opensource.ui.components.SectionHeader
+import com.example.fittrack.domain.HealthCalculators
+import com.example.fittrack.ui.appViewModel
+import com.example.fittrack.ui.components.SectionHeader
 
 // FitTrack page colors
 private object ProfileColors {
@@ -91,114 +91,114 @@ fun ProfileScreen(onLoggedOut: () -> Unit) {
     val bmi = HealthCalculators.bmi(weight.toFloatOrNull() ?: 0f, height.toFloatOrNull() ?: 0f)
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        ProfileColors.Primary.copy(alpha = 0.05f),
-                        ProfileColors.Secondary.copy(alpha = 0.05f)
+            modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                            brush = Brush.verticalGradient(
+                                    colors = listOf(
+                                            ProfileColors.Primary.copy(alpha = 0.05f),
+                                            ProfileColors.Secondary.copy(alpha = 0.05f)
+                                    )
+                            )
                     )
-                )
-            )
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // Header
         Text(
-            text = "Profile",
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-            color = ProfileColors.Primary,
-            modifier = Modifier.fillMaxWidth()
+                text = "Profile",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
+                color = ProfileColors.Primary,
+                modifier = Modifier.fillMaxWidth()
         )
 
         // Profile Card
         Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .shadow(
-                    elevation = 4.dp,
-                    shape = RoundedCornerShape(20.dp),
-                    clip = false
-                ),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = Color.White
-            )
+                modifier = Modifier
+                        .fillMaxWidth()
+                        .shadow(
+                                elevation = 4.dp,
+                                shape = RoundedCornerShape(20.dp),
+                                clip = false
+                        ),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                        containerColor = Color.White
+                )
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 // Avatar
                 Box(
-                    modifier = Modifier
-                        .size(88.dp)
-                        .shadow(
-                            elevation = 4.dp,
-                            shape = CircleShape,
-                            clip = false
-                        )
-                        .background(
-                            brush = Brush.horizontalGradient(ProfileColors.Gradient),
-                            CircleShape
-                        ),
-                    contentAlignment = Alignment.Center
+                        modifier = Modifier
+                                .size(88.dp)
+                                .shadow(
+                                        elevation = 4.dp,
+                                        shape = CircleShape,
+                                        clip = false
+                                )
+                                .background(
+                                        brush = Brush.horizontalGradient(ProfileColors.Gradient),
+                                        CircleShape
+                                ),
+                        contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        (user?.name?.firstOrNull()?.uppercase() ?: "?"),
-                        fontSize = 36.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
+                            (user?.name?.firstOrNull()?.uppercase() ?: "?"),
+                            fontSize = 36.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
                     )
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    user?.name ?: "",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = ProfileColors.Dark
+                        user?.name ?: "",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = ProfileColors.Dark
                 )
 
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Icon(
-                        Icons.Default.Email,
-                        contentDescription = null,
-                        tint = ProfileColors.Primary,
-                        modifier = Modifier.size(14.dp)
+                            Icons.Default.Email,
+                            contentDescription = null,
+                            tint = ProfileColors.Primary,
+                            modifier = Modifier.size(14.dp)
                     )
                     Text(
-                        user?.email ?: "",
-                        fontSize = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            user?.email ?: "",
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                     )
                 }
 
                 if (bmi > 0) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Card(
-                        modifier = Modifier
-                            .padding(horizontal = 12.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = ProfileColors.Primary.copy(alpha = 0.12f)
-                        ),
-                        shape = RoundedCornerShape(8.dp)
+                            modifier = Modifier
+                                    .padding(horizontal = 12.dp),
+                            colors = CardDefaults.cardColors(
+                                    containerColor = ProfileColors.Primary.copy(alpha = 0.12f)
+                            ),
+                            shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
-                            "BMI ${String.format("%.1f", bmi)} · ${HealthCalculators.bmiCategory(bmi)}",
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = ProfileColors.Primary
+                                "BMI ${String.format("%.1f", bmi)} · ${HealthCalculators.bmiCategory(bmi)}",
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = ProfileColors.Primary
                         )
                     }
                 }
@@ -209,124 +209,124 @@ fun ProfileScreen(onLoggedOut: () -> Unit) {
         SectionHeader("Personal Information")
 
         OutlinedTextField(
-            value = name,
-            onValueChange = { name = it },
-            label = { Text("Name") },
-            leadingIcon = {
-                Icon(
-                    Icons.Default.Person,
-                    contentDescription = null,
-                    tint = ProfileColors.Primary
-                )
-            },
-            singleLine = true,
-            shape = RoundedCornerShape(12.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = ProfileColors.Primary,
-                unfocusedBorderColor = ProfileColors.Primary.copy(alpha = 0.3f),
-                focusedLabelColor = ProfileColors.Primary
-            ),
-            modifier = Modifier.fillMaxWidth()
+                value = name,
+                onValueChange = { name = it },
+                label = { Text("Name") },
+                leadingIcon = {
+                    Icon(
+                            Icons.Default.Person,
+                            contentDescription = null,
+                            tint = ProfileColors.Primary
+                    )
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = ProfileColors.Primary,
+                        unfocusedBorderColor = ProfileColors.Primary.copy(alpha = 0.3f),
+                        focusedLabelColor = ProfileColors.Primary
+                ),
+                modifier = Modifier.fillMaxWidth()
         )
 
         OutlinedTextField(
-            value = age,
-            onValueChange = { age = it.filter(Char::isDigit) },
-            label = { Text("Age") },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            shape = RoundedCornerShape(12.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = ProfileColors.Primary,
-                unfocusedBorderColor = ProfileColors.Primary.copy(alpha = 0.3f),
-                focusedLabelColor = ProfileColors.Primary
-            ),
-            modifier = Modifier.fillMaxWidth()
+                value = age,
+                onValueChange = { age = it.filter(Char::isDigit) },
+                label = { Text("Age") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = ProfileColors.Primary,
+                        unfocusedBorderColor = ProfileColors.Primary.copy(alpha = 0.3f),
+                        focusedLabelColor = ProfileColors.Primary
+                ),
+                modifier = Modifier.fillMaxWidth()
         )
 
         // Gender Chips
         Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             listOf("Male", "Female", "Other").forEach { g ->
                 FilterChip(
-                    selected = gender == g,
-                    onClick = { gender = g },
-                    label = { Text(g) },
-                    modifier = Modifier
+                        selected = gender == g,
+                        onClick = { gender = g },
+                        label = { Text(g) },
+                        modifier = Modifier
                 )
             }
         }
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
         ) {
             OutlinedTextField(
-                value = height,
-                onValueChange = { height = it.filter { c -> c.isDigit() || c == '.' } },
-                label = { Text("Height (cm)") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = ProfileColors.Primary,
-                    unfocusedBorderColor = ProfileColors.Primary.copy(alpha = 0.3f),
-                    focusedLabelColor = ProfileColors.Primary
-                ),
-                modifier = Modifier.weight(1f)
+                    value = height,
+                    onValueChange = { height = it.filter { c -> c.isDigit() || c == '.' } },
+                    label = { Text("Height (cm)") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = ProfileColors.Primary,
+                            unfocusedBorderColor = ProfileColors.Primary.copy(alpha = 0.3f),
+                            focusedLabelColor = ProfileColors.Primary
+                    ),
+                    modifier = Modifier.weight(1f)
             )
             OutlinedTextField(
-                value = weight,
-                onValueChange = { weight = it.filter { c -> c.isDigit() || c == '.' } },
-                label = { Text("Weight (kg)") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = ProfileColors.Primary,
-                    unfocusedBorderColor = ProfileColors.Primary.copy(alpha = 0.3f),
-                    focusedLabelColor = ProfileColors.Primary
-                ),
-                modifier = Modifier.weight(1f)
+                    value = weight,
+                    onValueChange = { weight = it.filter { c -> c.isDigit() || c == '.' } },
+                    label = { Text("Weight (kg)") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = ProfileColors.Primary,
+                            unfocusedBorderColor = ProfileColors.Primary.copy(alpha = 0.3f),
+                            focusedLabelColor = ProfileColors.Primary
+                    ),
+                    modifier = Modifier.weight(1f)
             )
         }
 
         // Save Profile Button
         Button(
-            onClick = {
-                viewModel.saveProfile(
-                    name,
-                    age.toIntOrNull() ?: 0,
-                    gender,
-                    height.toFloatOrNull() ?: 0f,
-                    weight.toFloatOrNull() ?: 0f
+                onClick = {
+                    viewModel.saveProfile(
+                            name,
+                            age.toIntOrNull() ?: 0,
+                            gender,
+                            height.toFloatOrNull() ?: 0f,
+                            weight.toFloatOrNull() ?: 0f
+                    )
+                },
+                modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .shadow(
+                                elevation = 4.dp,
+                                shape = RoundedCornerShape(14.dp),
+                                clip = false
+                        ),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                        containerColor = ProfileColors.Primary
                 )
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .shadow(
-                    elevation = 4.dp,
-                    shape = RoundedCornerShape(14.dp),
-                    clip = false
-                ),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = ProfileColors.Primary
-            )
         ) {
             Icon(
-                Icons.Default.Person,
-                contentDescription = null,
-                modifier = Modifier.size(20.dp)
+                    Icons.Default.Person,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.size(8.dp))
             Text(
-                "Save Profile",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold
+                    "Save Profile",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold
             )
         }
 
@@ -334,94 +334,95 @@ fun ProfileScreen(onLoggedOut: () -> Unit) {
         SectionHeader("Settings")
 
         Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .shadow(
-                    elevation = 2.dp,
-                    shape = RoundedCornerShape(16.dp),
-                    clip = false
-                ),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = Color.White
-            )
+                modifier = Modifier
+                        .fillMaxWidth()
+                        .shadow(
+                                elevation = 2.dp,
+                                shape = RoundedCornerShape(16.dp),
+                                clip = false
+                        ),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(
+                        containerColor = Color.White
+                )
         ) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .background(
-                            ProfileColors.Primary.copy(alpha = 0.12f),
-                            RoundedCornerShape(10.dp)
-                        ),
-                    contentAlignment = Alignment.Center
+                        modifier = Modifier
+                                .size(36.dp)
+                                .background(
+                                        ProfileColors.Primary.copy(alpha = 0.12f),
+                                        RoundedCornerShape(10.dp)
+                                ),
+                        contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Default.Settings,
-                        contentDescription = null,
-                        tint = ProfileColors.Primary,
-                        modifier = Modifier.size(18.dp)
+                            Icons.Default.Settings,
+                            contentDescription = null,
+                            tint = ProfileColors.Primary,
+                            modifier = Modifier.size(18.dp)
                     )
                 }
                 Spacer(modifier = Modifier.size(12.dp))
                 Column(
-                    modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f)
                 ) {
                     Text(
-                        "Light Mode",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = ProfileColors.Dark
+                            "Light Mode",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = ProfileColors.Dark
                     )
                     Text(
-                        "FitTrack is using a light, high-contrast theme",
-                        fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                            "FitTrack is using a light, high-contrast theme",
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                     )
                 }
                 Switch(
-                    checked = false,
-                    onCheckedChange = { },
-                    enabled = false,
-                    modifier = Modifier
+                        checked = false,
+                        onCheckedChange = { },
+                        enabled = false,
+                        modifier = Modifier
                 )
             }
         }
 
         // Logout Button
         Button(
-            onClick = { viewModel.logout(onLoggedOut) },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = ProfileColors.Danger
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .shadow(
-                    elevation = 4.dp,
-                    shape = RoundedCornerShape(14.dp),
-                    clip = false
+                onClick = { viewModel.logout(onLoggedOut) },
+                colors = ButtonDefaults.buttonColors(
+                        containerColor = ProfileColors.Danger
                 ),
-            shape = RoundedCornerShape(14.dp)
+                modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .shadow(
+                                elevation = 4.dp,
+                                shape = RoundedCornerShape(14.dp),
+                                clip = false
+                        ),
+                shape = RoundedCornerShape(14.dp)
         ) {
             Icon(
-                Icons.AutoMirrored.Filled.Logout,
-                contentDescription = null,
-                modifier = Modifier.size(20.dp)
+                    Icons.AutoMirrored.Filled.Logout,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.size(8.dp))
             Text(
-                "Log Out",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold
+                    "Log Out",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold
             )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
     }
 }
+

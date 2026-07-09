@@ -1,10 +1,10 @@
-package com.example.opensource.ui.profile
+package com.example.opensorce.ui.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.opensource.data.local.entity.User
-import com.example.opensource.data.prefs.SessionManager
-import com.example.opensource.data.repository.FitTrackRepository
+import com.example.fittrack.data.local.entity.User
+import com.example.fittrack.data.prefs.SessionManager
+import com.example.fittrack.data.repository.opensourceRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
@@ -15,8 +15,8 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ProfileViewModel(
-    private val repository: FitTrackRepository,
-    private val session: SessionManager
+        private val repository: opensourceRepository,
+        private val session: SessionManager
 ) : ViewModel() {
 
     val user = session.currentUserId.flatMapLatest { userId ->
@@ -25,7 +25,7 @@ class ProfileViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     val darkMode = session.darkMode
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     fun saveProfile(name: String, age: Int, gender: String, heightCm: Float, weightKg: Float) {
         viewModelScope.launch {
@@ -33,13 +33,13 @@ class ProfileViewModel(
             if (userId == SessionManager.NO_USER) return@launch
             val current = repository.getUser(userId) ?: return@launch
             repository.updateUser(
-                current.copy(
-                    name = name,
-                    age = age,
-                    gender = gender,
-                    heightCm = heightCm,
-                    weightKg = weightKg
-                )
+                    current.copy(
+                            name = name,
+                            age = age,
+                            gender = gender,
+                            heightCm = heightCm,
+                            weightKg = weightKg
+                    )
             )
         }
     }
@@ -55,3 +55,4 @@ class ProfileViewModel(
         }
     }
 }
+
