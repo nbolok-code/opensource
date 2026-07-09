@@ -1,17 +1,17 @@
-package com.example.fittrack.data.repository
+package com.example.opensource.data.repository
 
-import com.example.fittrack.data.local.FitTrackDatabase
-import com.example.fittrack.data.local.entity.CalorieEntry
-import com.example.fittrack.data.local.entity.Goal
-import com.example.fittrack.data.local.entity.GoalType
-import com.example.fittrack.data.local.entity.Reminder
-import com.example.fittrack.data.local.entity.StepRecord
-import com.example.fittrack.data.local.entity.User
-import com.example.fittrack.data.local.entity.WaterLog
-import com.example.fittrack.data.local.entity.Workout
-import com.example.fittrack.data.prefs.SessionManager
-import com.example.fittrack.util.DateUtils
-import com.example.fittrack.util.Security
+import com.example.opensource.data.local.FitTrackDatabase
+import com.example.opensource.data.local.entity.CalorieEntry
+import com.example.opensource.data.local.entity.Goal
+import com.example.opensource.data.local.entity.GoalType
+import com.example.opensource.data.local.entity.Reminder
+import com.example.opensource.data.local.entity.StepRecord
+import com.example.opensource.data.local.entity.User
+import com.example.opensource.data.local.entity.WaterLog
+import com.example.opensource.data.local.entity.Workout
+import com.example.opensource.data.prefs.SessionManager
+import com.example.opensource.util.DateUtils
+import com.example.opensource.util.Security
 import kotlinx.coroutines.flow.Flow
 
 sealed class AuthResult {

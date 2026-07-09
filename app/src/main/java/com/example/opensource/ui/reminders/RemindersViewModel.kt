@@ -1,13 +1,13 @@
-package com.example.fittrack.ui.reminders
+package com.example.opensource.ui.reminders
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.fittrack.data.local.entity.Reminder
-import com.example.fittrack.data.local.entity.ReminderType
-import com.example.fittrack.data.prefs.SessionManager
-import com.example.fittrack.data.repository.FitTrackRepository
-import com.example.fittrack.notifications.ReminderScheduler
+import com.example.opensource.data.local.entity.Reminder
+import com.example.opensource.data.local.entity.ReminderType
+import com.example.opensource.data.prefs.SessionManager
+import com.example.opensource.data.repository.FitTrackRepository
+import com.example.opensource.notifications.ReminderScheduler
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
