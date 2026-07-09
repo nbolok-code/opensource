@@ -1,4 +1,4 @@
-package com.example.fittrack.ui.goals
+package com.example.opensource.ui.goals
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -48,10 +48,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.fittrack.data.local.entity.GoalPeriod
-import com.example.fittrack.data.local.entity.GoalType
-import com.example.fittrack.ui.appViewModel
-import com.example.fittrack.ui.components.SectionHeader
+import com.example.opensource.data.local.entity.GoalPeriod
+import com.example.opensource.data.local.entity.GoalType
+import com.example.opensource.ui.appViewModel
+import com.example.opensource.ui.components.SectionHeader
 
 // FitTrack page colors
 private object GoalColors {
