@@ -49,7 +49,7 @@ class StepsViewModel(
         viewModelScope.launch {
             val userId = session.currentUserId.first()
             if (userId == SessionManager.NO_USER) return@launch
-            val base = repository.getStepsForDay(userId, com.example.fittrack.util.DateUtils.dayKey())?.steps ?: 0
+            val base = repository.getStepsForDay(userId, com.example.opensource.utils.DateUtils.dayKey())?.steps ?: 0
             stepCounter.stepsSinceStart().collect { delta ->
                 repository.setSteps(userId, base + delta)
             }

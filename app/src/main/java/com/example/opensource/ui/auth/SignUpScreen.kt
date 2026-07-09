@@ -48,7 +48,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.fittrack.ui.appViewModel
+import com.example.opensource.ui.appViewModel
 
 // Dashboard Colors
 private object SignUpColors {

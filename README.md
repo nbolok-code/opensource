@@ -8,12 +8,44 @@
 
 ---
 
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>📑 Table of Contents</summary>
+  <ol>
+    <li><a href="#-project-overview">Project Overview</a></li>
+    <li><a href="#-screenshots">Screenshots</a></li>
+    <li><a href="#-core-features">Core Features</a></li>
+    <li><a href="#%EF%B8%8F-technical-architecture">Technical Architecture</a></li>
+    <li><a href="#-build--run">Build & Run</a></li>
+    <li><a href="#-contributors">Contributors</a></li>
+    <li><a href="#-license">License</a></li>
+  </ol>
+</details>
+
+---
+
 ## 📱 **Project Overview**
 
 **FIT-TRACK** is a comprehensive **smart fitness and health tracking Android application** designed to help users monitor, analyze, and improve their physical wellness. Built with **Kotlin** and **Jetpack Compose**, the application provides an all-in-one solution for fitness enthusiasts to track workouts, monitor health metrics, set goals, and visualize progress through an intuitive and engaging interface.
 
 > ### 🎯 **Mission**
 > *"Empowering individuals to achieve their fitness goals through intelligent tracking, personalized insights, and seamless user experience."*
+
+---
+
+## 📸 **Screenshots**
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/a9595caa-4289-4943-846e-55544abe5b79" width="180" />
+  <img src="https://github.com/user-attachments/assets/ebfa0884-712a-4df1-80dd-3f84ae6bace8" width="180" />
+  <img src="https://github.com/user-attachments/assets/823ad6e4-e55e-48d9-89b2-b239b3062a34" width="180" />
+  <img src="https://github.com/user-attachments/assets/830de889-6408-4ee6-9118-d19a87fe1f83" width="180" />
+  <br/>
+  <img src="https://github.com/user-attachments/assets/3d42ee8e-968a-4551-83b7-254184f974c7" width="180" />
+  <img src="https://github.com/user-attachments/assets/c388b3c0-dd73-4430-8c3a-107882a777b6" width="180" />
+  <img src="https://github.com/user-attachments/assets/a897a019-9517-4f3e-85b1-b55d671e1c37" width="180" />
+  <img src="https://github.com/user-attachments/assets/dd5ff64e-365c-43b3-b39d-6ac92b0a8f01" width="180" />
+</div>
 
 ---
 
@@ -58,15 +90,14 @@
 
 The app follows a layered MVVM architecture:
 
-```
-UI (Composables) → ViewModel (StateFlow) → Repository → Room DAOs / DataStore
-```
 
 - **`data/local`** — Room entities, DAOs, type converters, and the `FitTrackDatabase`.
 - **`data/prefs`** — `SessionManager` (DataStore) for the logged-in user and dark-mode preference.
 - **`data/repository`** — `FitTrackRepository`, the single source of truth for all features.
 - **`domain`** — pure, unit-tested helpers (`HealthCalculators`: BMI, calories, hydration).
 - **`ui/<feature>`** — one ViewModel + screen per feature, wired through `appViewModel { }`.
+
+---
 
 ## 🚀 **Build & Run**
 
@@ -76,6 +107,117 @@ UI (Composables) → ViewModel (StateFlow) → Repository → Room DAOs / DataSt
 
 # Run unit tests
 ./gradlew testDebugUnitTest
-```
 
-Open the project in Android Studio and run the `app` configuration on an emulator or device (API 24+).
+## 👥 **Contributors**
+
+| Name | Role | GitHub |
+|------|------|--------|
+| **Nathan Bolokonya** | Lead Developer | [@nbolok-code](https://github.com/nbolok-code) |
+| **Shalom** | UI/UX Designer | [@shalom](https://github.com/shalom) |
+| **Chimwemwe** | Database Developer | [@chimwemwe](https://github.com/chimwemwe) |
+| **Ellanive** | Features Developer | [@ellanive](https://github.com/ellanive) |
+| **Temwa** | Features Developer | [@temwa](https://github.com/temwa) |
+
+---
+
+## 📊 **Contributions Overview**
+
+| Name | Role | Contributions |
+|------|------|---------------|
+| **Nathan Bolokonya** | Lead Developer | Authentication, Dashboard, Navigation, Theme, Main Activity |
+| **Shalom** | UI/UX Designer | Profile Screen, Settings Screen, Goals Screen |
+| **Chimwemwe** | Database Developer | Room Database, DAOs, Repository Pattern, Reminders |
+| **Ellanive** | Features Developer | Step Counter, Calorie Tracker, Water Intake, Sensor Integration |
+| **Temwa** | Features Developer | Workouts Screen, BMI Calculator, Progress Analytics, Utility Classes |
+
+---
+
+## 👨‍💻 **Meet the Team**
+
+### Nathan Bolokonya — *Lead Developer*
+- Project architecture design
+- Authentication system (Login, Register, Landing)
+- Dashboard UI and ViewModel
+- Navigation setup
+- App theme and components
+- MainActivity & FitTrackApp
+
+### Shalom — *UI/UX Designer*
+- Profile Screen
+- Settings Screen
+- Goals Screen
+- UI consistency and user experience
+
+### Chimwemwe — *Database Developer*
+- Room Database setup
+- DAO implementation
+- Repository pattern
+- Reminders Screen
+- Data persistence
+
+### Ellanive — *Features Developer*
+- Step Counter with real-time tracking
+- Calorie Tracker
+- Water Intake monitoring
+- Sensor integration
+- Fitness data collection
+
+### Temwa — *Features Developer*
+- Workouts Screen
+- BMI Calculator
+- Progress Analytics
+- Utility classes
+- Health calculations
+
+---
+
+## 👥 **Team Contributions**
+
+| Feature | Contributor |
+|---------|-------------|
+| Authentication System | Nathan Bolokonya |
+| Dashboard UI | Nathan Bolokonya |
+| Navigation | Nathan Bolokonya |
+| Theme & Components | Nathan Bolokonya |
+| Profile Screen | Shalom |
+| Settings Screen | Shalom |
+| Goals Screen | Shalom |
+| Database Setup | Chimwemwe |
+| Repository Pattern | Chimwemwe |
+| Reminders | Chimwemwe |
+| Step Counter | Ellanive |
+| Calorie Tracker | Ellanive |
+| Water Intake | Ellanive |
+| Sensor Integration | Ellanive |
+| Workouts Screen | Temwa |
+| BMI Calculator | Temwa |
+| Progress Analytics | Temwa |
+| Utility Classes | Temwa |
+
+---
+
+## 📝 **How to Contribute**
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m "feat: add your feature"`
+4. Push to the branch: `git push origin feature/your-feature`
+5. Open a Pull Request
+
+---
+
+## 📋 **Pull Request History**
+
+| PR # | Branch | Title | Merged |
+|------|--------|-------|--------|
+| #1 | feature/auth-system | Authentication and Dashboard | ✅ |
+| #2 | feature/profile | Profile, Settings, Goals | ✅ |
+| #3 | feature/database | Database and Reminders | ✅ |
+| #4 | feature/fitness | Fitness Features | ✅ |
+| #5 | feature/workouts | Workout Features | ✅ |
+
+---
+
+<p align="center">
+  <i>Built with ❤️ by the FIT-TRACK Team</i>
+</p>
