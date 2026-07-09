@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.opensource.data.local.entity.User
 import com.example.opensource.data.prefs.SessionManager
-import com.example.fittrack.data.repository.FitTrackRepository
+import com.example.opensource.data.repository.FitTrackRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
