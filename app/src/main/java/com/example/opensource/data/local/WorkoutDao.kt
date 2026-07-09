@@ -1,10 +1,10 @@
-package com.example.fittrack.data.local.dao
+package com.example.opensource.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
-import com.example.fittrack.data.local.entity.Workout
+import com.example.opensource.data.local.entity.Workout
 import kotlinx.coroutines.flow.Flow
 
 @Dao
