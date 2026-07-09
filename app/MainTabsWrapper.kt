@@ -1,4 +1,4 @@
-package com.example.fittrack.ui
+package com.example.opensource.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,7 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.fittrack.ui.screens_old.*
+import com.example.opensource.ui.dashboard.DashboardScreen
+import com.example.opensource.ui.steps.StepsScreen
+import com.example.opensource.ui.calories.CaloriesScreen
+import com.example.opensource.ui.workouts.WorkoutsScreen
 
 @Composable
 fun MainTabsWrapper(navController: NavController, viewModel: FitTrackViewModel) {

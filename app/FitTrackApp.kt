@@ -1,4 +1,4 @@
-package com.example.fittrack.ui
+package com.example.opensource.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -28,27 +28,27 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.fittrack.FitTrackApplication
-import com.example.fittrack.AppContainer
-import com.example.fittrack.ui.navigation.Routes
+import com.example.opensource.FitTrackApplication
+import com.example.opensource.AppContainer
+import com.example.opensource.ui.navigation.Routes
 
 // AUTH SCREENS
-import com.example.fittrack.ui.auth.LandingScreen
-import com.example.fittrack.ui.auth.LoginScreen
-import com.example.fittrack.ui.auth.SignUpScreen
+import com.example.opensource.ui.auth.LandingScreen
+import com.example.opensource.ui.auth.LoginScreen
+import com.example.opensource.ui.auth.SignUpScreen
 
 // ✅ MAIN SCREENS - From individual folders (FULL CONTENT)
-import com.example.fittrack.ui.dashboard.DashboardScreen
-import com.example.fittrack.ui.steps.StepsScreen
-import com.example.fittrack.ui.calories.CaloriesScreen
-import com.example.fittrack.ui.workouts.WorkoutsScreen
-import com.example.fittrack.ui.workouts.AddWorkoutScreen
-import com.example.fittrack.ui.profile.ProfileScreen
-import com.example.fittrack.ui.water.WaterScreen
-import com.example.fittrack.ui.progress.ProgressScreen
-import com.example.fittrack.ui.bmi.BmiScreen
-import com.example.fittrack.ui.goals.GoalsScreen
-import com.example.fittrack.ui.reminders.RemindersScreen
+import com.example.opensource.ui.dashboard.DashboardScreen
+import com.example.opensource.ui.steps.StepsScreen
+import com.example.opensource.ui.calories.CaloriesScreen
+import com.example.opensource.ui.workouts.WorkoutsScreen
+import com.example.opensource.ui.workouts.AddWorkoutScreen
+import com.example.opensource.ui.profile.ProfileScreen
+import com.example.opensource.ui.water.WaterScreen
+import com.example.opensource.ui.progress.ProgressScreen
+import com.example.opensource.ui.bmi.BmiScreen
+import com.example.opensource.ui.goals.GoalsScreen
+import com.example.opensource.ui.reminders.RemindersScreen
 
 // appViewModel function that uses your AppContainer
 @Composable

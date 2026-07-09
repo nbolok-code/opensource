@@ -1,8 +1,8 @@
-package com.example.fittrack.ui
+package com.example.opensource.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.fittrack.data.prefs.SessionManager
+import com.example.opensource.data.prefs.SessionManager
 import kotlinx.coroutines.launch
 
 class RootViewModel(private val session: SessionManager) : ViewModel() {

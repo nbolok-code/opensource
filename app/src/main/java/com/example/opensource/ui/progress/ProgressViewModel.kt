@@ -47,7 +47,7 @@ class ProgressViewModel(
 
     private fun buildState(
         workouts: List<Workout>,
-        steps: List<com.example.fittrack.data.local.entity.StepRecord>
+        steps: List<com.example.opensource.data.local.entity.StepRecord>
     ): ProgressState {
         val days = (6 downTo 0).map { DateUtils.startOfDayBefore(it) }
 
