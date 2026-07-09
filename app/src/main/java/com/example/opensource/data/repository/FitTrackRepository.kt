@@ -47,7 +47,7 @@ class FitTrackRepository(
                 passwordHash = Security.hashPassword(password)
             )
         )
-        session.setCurrentUser(id)
+        session.setCurrentUserId(id)
         return AuthResult.Success(id)
     }
 
@@ -58,7 +58,7 @@ class FitTrackRepository(
         if (user.passwordHash != Security.hashPassword(password)) {
             return AuthResult.Error("Incorrect password")
         }
-        session.setCurrentUser(user.id)
+        session.setCurrentUserId(user.id)
         return AuthResult.Success(user.id)
     }
 

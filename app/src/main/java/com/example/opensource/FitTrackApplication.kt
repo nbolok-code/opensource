@@ -3,7 +3,7 @@ package com.example.opensource
 import android.app.Application
 import com.example.opensource.data.local.FitTrackDatabase
 import com.example.opensource.data.prefs.SessionManager
-import com.example.opensource.repository.FitTrackRepository
+import com.example.opensource.data.repository.FitTrackRepository
 import com.example.opensource.notifications.NotificationHelper
 import com.example.opensource.sensor.StepCounter
 
@@ -14,7 +14,7 @@ class FitTrackApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
-        NotificationHelper.createChannel(this)
+        NotificationHelper(this).createNotificationChannel()
     }
 }
 
