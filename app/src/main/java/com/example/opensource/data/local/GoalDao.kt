@@ -1,4 +1,4 @@
-package com.example.fittrack.data.local.dao
+package com.example.opensource.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
@@ -6,8 +6,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.example.fittrack.data.local.entity.Goal
-import com.example.fittrack.data.local.entity.GoalType
+import com.example.opensource.data.local.entity.Goal
+import com.example.opensource.data.local.entity.GoalType
 import kotlinx.coroutines.flow.Flow
 
 @Dao
