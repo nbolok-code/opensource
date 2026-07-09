@@ -1,24 +1,24 @@
-package com.example.fittrack.data.local
+package com.example.opensource.data.local
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.example.fittrack.data.local.dao.CalorieDao
-import com.example.fittrack.data.local.dao.GoalDao
-import com.example.fittrack.data.local.dao.ReminderDao
-import com.example.fittrack.data.local.dao.StepDao
-import com.example.fittrack.data.local.dao.UserDao
-import com.example.fittrack.data.local.dao.WaterDao
-import com.example.fittrack.data.local.dao.WorkoutDao
-import com.example.fittrack.data.local.entity.CalorieEntry
-import com.example.fittrack.data.local.entity.Goal
-import com.example.fittrack.data.local.entity.Reminder
-import com.example.fittrack.data.local.entity.StepRecord
-import com.example.fittrack.data.local.entity.User
-import com.example.fittrack.data.local.entity.WaterLog
-import com.example.fittrack.data.local.entity.Workout
+import com.example.opensource.data.local.dao.CalorieDao
+import com.example.opensource.data.local.dao.GoalDao
+import com.example.opensource.data.local.dao.ReminderDao
+import com.example.opensource.data.local.dao.StepDao
+import com.example.opensource.data.local.dao.UserDao
+import com.example.opensource.data.local.dao.WaterDao
+import com.example.opensource.data.local.dao.WorkoutDao
+import com.example.opensource.data.local.entity.CalorieEntry
+import com.example.opensource.data.local.entity.Goal
+import com.example.opensource.data.local.entity.Reminder
+import com.example.opensource.data.local.entity.StepRecord
+import com.example.opensource.data.local.entity.User
+import com.example.opensource.data.local.entity.WaterLog
+import com.example.opensource.data.local.entity.Workout
 
 @Database(
     entities = [
