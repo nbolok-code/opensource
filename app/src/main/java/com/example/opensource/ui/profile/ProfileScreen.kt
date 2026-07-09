@@ -1,4 +1,4 @@
-package com.example.fittrack.ui.profile
+package com.example.opensource.ui.profile
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -49,9 +49,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.fittrack.domain.HealthCalculators
-import com.example.fittrack.ui.appViewModel
-import com.example.fittrack.ui.components.SectionHeader
+import com.example.opensource.domain.HealthCalculators
+import com.example.opensource.ui.appViewModel
+import com.example.opensource.ui.components.SectionHeader
 
 // FitTrack page colors
 private object ProfileColors {
