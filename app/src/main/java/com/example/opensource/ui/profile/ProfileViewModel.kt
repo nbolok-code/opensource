@@ -1,9 +1,9 @@
-package com.example.fittrack.ui.profile
+package com.example.opensource.ui.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.fittrack.data.local.entity.User
-import com.example.fittrack.data.prefs.SessionManager
+import com.example.opensource.data.local.entity.User
+import com.example.opensource.data.prefs.SessionManager
 import com.example.fittrack.data.repository.FitTrackRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
