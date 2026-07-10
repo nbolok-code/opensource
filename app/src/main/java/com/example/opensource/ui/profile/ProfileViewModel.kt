@@ -1,4 +1,4 @@
-package com.example.fittrack.ui.profile
+package com.example.opensource.ui.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ProfileViewModel(
-    private val repository: FitTrackRepository,
+    private val repository: opensourceRepository,
     private val session: SessionManager
 ) : ViewModel() {
 
