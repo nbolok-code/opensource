@@ -1,4 +1,4 @@
-package com.example.fittrack.ui.reminders
+package com.example.opensource.ui.reminders
 
 import android.app.TimePickerDialog
 import androidx.compose.foundation.background
@@ -52,10 +52,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.fittrack.data.local.entity.ReminderType
-import com.example.fittrack.ui.appViewModel
-import com.example.fittrack.ui.components.SectionHeader
-import com.example.fittrack.util.DateUtils
+import com.example.opensource.data.local.entity.ReminderType
+import com.example.opensource.ui.appViewModel
+import com.example.opensource.ui.components.SectionHeader
+import com.example.opensource.util.DateUtils
 
 // Dashboard Colors
 private object ReminderColors {
