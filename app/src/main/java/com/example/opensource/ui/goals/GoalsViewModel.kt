@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 package com.example.opensource.ui.goals
+=======
+package com.example.fittrack.ui.goals
+>>>>>>> main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -17,7 +21,11 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class GoalsViewModel(
+<<<<<<< HEAD
     private val repository: opensourceRepository,
+=======
+    private val repository: FitTrackRepository,
+>>>>>>> main
     private val session: SessionManager
 ) : ViewModel() {
 

@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 package com.example.opensource.ui.goals
+=======
+package com.example.fittrack.ui.goals
+>>>>>>> main
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
